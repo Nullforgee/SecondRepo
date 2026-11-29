@@ -1,70 +1,58 @@
-# Getting Started with Create React App
+# FIFA — TP9 du module M204
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Application React 18 et Redux classique pour gérer les championnats, les clubs, les joueurs et les matchs. Les championnats sont importés depuis l’API, avec les entrées de référence de l’annexe pour compléter les données locales. Les modifications et les comptes sont conservés dans Redux pendant la session de l’onglet. Un rechargement réinitialise le store.
 
-## Available Scripts
+## Installation et lancement
 
-In the project directory, you can run:
+Depuis la racine du projet, avec Node.js et npm installés, exécuter dans PowerShell.
 
-### `npm start`
+```powershell
+npm.cmd ci
+$env:PORT = '3001'
+npm.cmd start
+```
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Ouvrir [localhost:3001](http://localhost:3001/). Exécuter les commandes suivantes dans un autre terminal pour lancer les tests et créer le build.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+```powershell
+npm.cmd test -- --watchAll=false --runInBand
+npm.cmd run build
+```
 
-### `npm test`
+## Parcours de démonstration
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+1. Depuis Connexion, créer un compte de démonstration avec le lien d’inscription, puis se connecter. Continuer dans le même onglet via le menu de l’application.
+2. Sur l’accueil, vérifier les compteurs et la liste des prochains matchs. Dans **Championnats**, chercher « Botola » et ouvrir la fiche de Botola Pro.
+3. Dans **Clubs**, choisir **Botola Pro** et saisir **0** dans **Nombre de joueurs**. **Raja CA** doit être la seule carte. Passer à **Z–A**, puis cliquer sur **Effacer les filtres**. Les sept clubs de départ réapparaissent.
+4. Dans **Joueurs**, sélectionner **Manchester City**. Dans **Matchs**, filtrer sur **Terminé** et consulter un résultat. Pour tester une modification, programmer un match à une date future puis l’enregistrer avec un score et des buteurs. Vérifier l’accueil et les fiches du club et du joueur.
+5. Se déconnecter et utiliser le bouton Retour du navigateur. Une page protégée doit rediriger vers Connexion. Le compte de démonstration permet de se reconnecter dans le même onglet.
 
-### `npm run build`
+## Captures d’écran
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Ces captures montrent la version avant l’ajout des photos de section.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Connexion
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+![Formulaire de connexion](docs/screenshots/connexion.png)
 
-### `npm run eject`
+### Accueil
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+![Tableau de bord et prochains matchs](docs/screenshots/accueil.png)
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### Championnats
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+![Liste des championnats et commandes de recherche et de tri](docs/screenshots/championnats.png)
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### Clubs
 
-## Learn More
+Le filtre **Botola Pro** affiche **Raja CA** et **Wydad AC**.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+![Clubs de Botola Pro, Raja CA et Wydad AC](docs/screenshots/clubs.png)
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### Joueurs
 
-### Code Splitting
+![Liste des joueurs](docs/screenshots/joueurs.png)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+### Matchs
 
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+![Liste des matchs avec les scores des rencontres terminées](docs/screenshots/matchs.png)

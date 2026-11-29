@@ -1,0 +1,15 @@
+export const LEAGUES_LOADING = 'LEAGUES_LOADING';
+export const LEAGUES_LOADED = 'LEAGUES_LOADED';
+export const LEAGUES_FAILED = 'LEAGUES_FAILED';
+export const ADD_LEAGUE = 'ADD_LEAGUE';
+export const UPDATE_LEAGUE = 'UPDATE_LEAGUE';
+export const ADD_CLUB = 'ADD_CLUB';
+export const UPDATE_CLUB = 'UPDATE_CLUB';
+export const ADD_PLAYER = 'ADD_PLAYER';
+export const UPDATE_PLAYER = 'UPDATE_PLAYER';
+export const ADD_MATCH = 'ADD_MATCH';
+export const UPDATE_MATCH = 'UPDATE_MATCH';
+export const REGISTER_USER = 'REGISTER_USER';
+export const LOGIN = 'LOGIN';
+export const LOGOUT = 'LOGOUT';
+export const REQUEST_PROTECTED_PAGE = 'REQUEST_PROTECTED_PAGE';
