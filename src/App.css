@@ -1,38 +1,140 @@
-.App {
+body {
+  background: #f2f5f9;
+  font-family: Arial, sans-serif;
+}
+
+.tp8 {
+  margin: 0 auto;
+  max-width: 1440px;
+  padding: 20px;
+}
+
+.tp8-header h1 {
+  color: #4f46e5;
+  font-size: clamp(1.6rem, 4vw, 2.25rem);
+  margin: 0 0 22px;
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.summary, .tp8-content, .tp8-forms {
+  display: grid;
+  gap: 20px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.summary {
+  grid-template-columns: repeat(3, 1fr);
+  margin-bottom: 20px;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+.summary-card {
+  border-radius: 15px;
+  display: grid;
+  align-content: center;
+  min-height: 80px;
+  padding: 0.5rem;
+  text-align: center;
+}
+
+.summary-card h2, .summary-card p {
+  font-size: 1rem;
+  font-weight: bold;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.budget-card {
+  background: #7874fa;
+  border: 5px solid #832afa;
+}
+
+.expenses-card {
+  background: #ff933d;
+  border: 5px solid #eb6500;
+}
+
+.balance-positive {
+  background: #5cf69e;
+  border: 5px solid #29e379;
+}
+
+.balance-negative {
+  background: #ef4444;
+  border: 5px solid #be123cff;
+}
+
+.tp8-content {
+  grid-template-columns: minmax(220px, 27%) minmax(0, 1fr);
+}
+
+.tp8-forms {
+  align-content: start;
+}
+
+.tp8 form, .expense-table {
+  background: white;
+  box-shadow: 0 12px 30px rgb(15 23 42 / 7%);
+}
+
+.tp8 form {
+  display: grid;
+  gap: 10px;
+  padding: 20px;
+  border-radius: 15px;
+}
+
+.tp8 input, .tp8 button {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px;
+  font: inherit;
+}
+
+.tp8 input {
+  border: 1px solid #d8d8d8;
+  border-radius: 8px;
+}
+
+.tp8 button {
+  background: #554de0;
+  border: 0;
+  border-radius: 10px;
   color: white;
+  cursor: pointer;
+  font-weight: bold;
 }
 
-.App-link {
-  color: #61dafb;
+.tp8 [role="alert"] {
+  color: #be123c;
+  margin: 0;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
+.expense-table {
+  min-height: 330px;
+  overflow-x: auto;
+}
+
+.expense-table table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.expense-table th, .expense-table td {
+  overflow-wrap: anywhere;
+  padding: 12px;
+  text-align: left;
+}
+
+.expense-table th {
+  background: #eef2ff;
+  border: 1px solid white;
+}
+
+.expense-table button {
+  background: #bf173d;
+}
+
+@media (max-width: 660px) {
+  .summary, .tp8-content {
+    grid-template-columns: 1fr;
   }
 }
