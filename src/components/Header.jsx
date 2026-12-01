@@ -1,3 +1,13 @@
-export default function Header() {
-  return <header className="tp8-header"><h1>CALCULATEUR DE BUDGET</h1></header>;
+export default function Header({ dark, onToggle }) {
+  return (
+    <header className="hogwarts-header">
+      <div>
+        <h1>Hogwarts Academy</h1>
+        <p>Gestion des élèves et des points des maisons</p>
+      </div>
+      <button type="button" onClick={onToggle}>
+        {dark ? '☀ Thème clair' : '☾ Thème sombre'}
+      </button>
+    </header>
+  );
 }

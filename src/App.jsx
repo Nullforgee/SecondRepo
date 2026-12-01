@@ -1,26 +1,30 @@
-import { Provider } from 'react-redux';
-import store from './Redux/Store';
+import { useState } from 'react';
 import Header from './components/Header';
-import SummaryCards from './components/SummaryCards';
-import BudgetForm from './components/BudgetForm';
-import ExpenseForm from './components/ExpenseForm';
-import ExpenseTable from './components/ExpenseTable';
+import StudentForm from './components/StudentForm';
+import HouseFilter from './components/HouseFilter';
+import StudentList from './components/StudentList';
+import HogwartsStatistics from './components/HogwartsStatistics';
 import './App.css';
 
-export default function App() {
+export default function HogwartsApp() {
+  const [dark, setDark] = useState(false);
+  const [sortBy, setSortBy] = useState('name');
+  const [direction, setDirection] = useState('asc');
+
   return (
-    <Provider store={store}>
-      <main className="tp8">
-        <Header />
-        <SummaryCards />
-        <div className="tp8-content">
-          <div className="tp8-forms">
-            <BudgetForm />
-            <ExpenseForm />
+    <main className="hogwarts" data-theme={dark ? 'dark' : 'light'} lang="fr">
+      <div className="hogwarts-shell">
+        <Header dark={dark} onToggle={() => setDark(!dark)} />
+        <div className="hogwarts-layout">
+          <StudentForm />
+          <div className="hogwarts-center">
+            <HouseFilter sortBy={sortBy} setSortBy={setSortBy}
+              direction={direction} setDirection={setDirection} />
+            <StudentList sortBy={sortBy} direction={direction} />
           </div>
-          <ExpenseTable />
+          <HogwartsStatistics />
         </div>
-      </main>
-    </Provider>
+      </div>
+    </main>
   );
 }

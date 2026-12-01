@@ -1,140 +1,172 @@
-body {
-  background: #f2f5f9;
-  font-family: Arial, sans-serif;
+.hogwarts {
+  --paper: #efe5d0;
+  --panel: #fffbf2;
+  --card: #fbf2df;
+  --ink: #302218;
+  --muted: #64513e;
+  --line: #d8c5a3;
+  --heading: #663c23;
+  --primary: #6e4328;
+  --track: #e8dbc0;
+  --error: #a6262b;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 50% 0%, var(--panel), transparent 70%), var(--paper);
+  color: var(--ink);
+  font: 0.875rem/1.45 system-ui, sans-serif;
 }
 
-.tp8 {
-  margin: 0 auto;
-  max-width: 1440px;
-  padding: 20px;
+.hogwarts[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #1e1713;
+  --panel: #2a211b;
+  --card: #352920;
+  --ink: #f7ead5;
+  --muted: #d5c0a9;
+  --line: #64503e;
+  --heading: #f4d59b;
+  --primary: #805234;
+  --track: #514033;
+  --error: #ffacaa;
 }
 
-.tp8-header h1 {
-  color: #4f46e5;
-  font-size: clamp(1.6rem, 4vw, 2.25rem);
-  margin: 0 0 22px;
-  text-align: center;
+.hogwarts *, .hogwarts *::before, .hogwarts *::after { box-sizing: border-box; }
+.hogwarts-shell { max-width: 1440px; margin: auto; padding: clamp(12px, 2vw, 28px); }
+
+.hogwarts-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 20px clamp(16px, 3vw, 36px);
+  border: 1px solid #78552e;
+  border-radius: 10px;
+  background: linear-gradient(110deg, #332116, #21140d 65%);
+  color: #ffe4a9;
+  box-shadow: 0 4px 14px #25160e26;
+  margin-bottom: 16px;
 }
 
-.summary, .tp8-content, .tp8-forms {
+.hogwarts h1, .hogwarts h2, .hogwarts h3, .student-points { font-family: Georgia, serif; }
+.hogwarts h1 { margin: 0; font-size: clamp(1.8rem, 4vw, 2.7rem); line-height: 1.1; }
+.hogwarts-header p { margin: 5px 0 0; color: #e6c88e; }
+.hogwarts .hogwarts-header button { color: #ffe4a9; background: transparent; border-color: #a58353; }
+
+.hogwarts-layout {
   display: grid;
-  gap: 20px;
+  grid-template-columns: minmax(200px, 1fr) minmax(0, 2.15fr) minmax(225px, 1.1fr);
+  gap: 16px;
 }
 
-.summary {
-  grid-template-columns: repeat(3, 1fr);
-  margin-bottom: 20px;
+.hogwarts-center { min-width: 0; display: grid; align-content: start; gap: 16px; }
+.hogwarts-panel {
+  min-width: 0;
+  padding: clamp(12px, 1.4vw, 20px);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--panel);
+  box-shadow: 0 3px 12px #28190e10;
 }
 
-.summary-card {
-  border-radius: 15px;
-  display: grid;
-  align-content: center;
-  min-height: 80px;
-  padding: 0.5rem;
-  text-align: center;
+.hogwarts h2 {
+  color: var(--heading);
+  font-size: 1.24rem;
+  margin: 0 0 13px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--line);
 }
 
-.summary-card h2, .summary-card p {
-  font-size: 1rem;
-  font-weight: bold;
-  margin: 0;
-  overflow-wrap: anywhere;
-}
+.hogwarts-fields, .hogwarts-fields label { display: grid; gap: 5px; }
+.hogwarts-fields { gap: 11px; }
+.hogwarts-fields label { font-weight: 600; min-width: 0; }
+.hogwarts-sort, .student-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 
-.budget-card {
-  background: #7874fa;
-  border: 5px solid #832afa;
-}
-
-.expenses-card {
-  background: #ff933d;
-  border: 5px solid #eb6500;
-}
-
-.balance-positive {
-  background: #5cf69e;
-  border: 5px solid #29e379;
-}
-
-.balance-negative {
-  background: #ef4444;
-  border: 5px solid #be123cff;
-}
-
-.tp8-content {
-  grid-template-columns: minmax(220px, 27%) minmax(0, 1fr);
-}
-
-.tp8-forms {
-  align-content: start;
-}
-
-.tp8 form, .expense-table {
-  background: white;
-  box-shadow: 0 12px 30px rgb(15 23 42 / 7%);
-}
-
-.tp8 form {
-  display: grid;
-  gap: 10px;
-  padding: 20px;
-  border-radius: 15px;
-}
-
-.tp8 input, .tp8 button {
-  box-sizing: border-box;
-  width: 100%;
-  padding: 10px;
+.hogwarts input, .hogwarts select, .hogwarts button {
+  color: inherit;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 5px;
   font: inherit;
 }
 
-.tp8 input {
-  border: 1px solid #d8d8d8;
+.hogwarts input, .hogwarts select { min-width: 0; width: 100%; padding: 7px 9px; }
+.hogwarts input::placeholder { color: var(--muted); }
+.hogwarts button { cursor: pointer; padding: 6px 9px; font-weight: 650; }
+.hogwarts button:hover { box-shadow: inset 0 0 0 100px #a6814429; }
+.hogwarts :focus-visible { outline: 2px solid #b58946; outline-offset: 2px; }
+.hogwarts .primary { justify-self: start; background: var(--primary); border-color: transparent; color: #fff7e7; }
+.hogwarts .field-error { color: var(--error); margin: -7px 0 0; }
+
+.hogwarts [data-house="Gryffondor"] { --house: #761f34; --house-ink: #ffdb8b; }
+.hogwarts [data-house="Serpentard"] { --house: #175240; --house-ink: #e2ece8; }
+.hogwarts [data-house="Serdaigle"] { --house: #21395d; --house-ink: #f1cba1; }
+.hogwarts [data-house="Poufsouffle"] { --house: #dab149; --house-ink: #36250f; }
+.hogwarts[data-theme="dark"] [data-house="Gryffondor"] { --house-edge: #ce657a; }
+.hogwarts[data-theme="dark"] [data-house="Serpentard"] { --house-edge: #6aaa8d; }
+.hogwarts[data-theme="dark"] [data-house="Serdaigle"] { --house-edge: #7f9fd2; }
+
+.hogwarts-card {
+  align-self: start;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--house-edge, var(--house));
   border-radius: 8px;
+  padding: 11px;
+  background: var(--card);
+  box-shadow: 0 3px 8px #28190e10;
+  overflow-wrap: anywhere;
 }
 
-.tp8 button {
-  background: #554de0;
+.hogwarts-card h3 { margin: 0 0 4px; font-size: 1.06rem; }
+.hogwarts-card p { margin: 5px 0 0; color: var(--muted); }
+.house-badge, .student-count {
+  display: inline-block;
+  border-radius: 20px;
+  padding: 1px 8px;
+  background: var(--house, var(--primary));
+  color: var(--house-ink, #fff7e7);
+  font: 650 0.72rem/1.5 system-ui, sans-serif;
+  vertical-align: middle;
+}
+
+.student-points { display: block; color: var(--heading); font-size: 1.3rem; margin: 3px 0 8px; }
+.card-actions { display: flex; flex-wrap: wrap; gap: 5px; }
+.card-actions button { font-size: 0.76rem; }
+.hogwarts .award, .hogwarts .deduct { border-color: transparent; color: #fff; }
+.hogwarts .award { background: #236244; }
+.hogwarts .deduct { background: #962c2f; }
+
+.hogwarts-stats h3 { color: var(--heading); margin: 18px 0 5px; font-size: 1rem; }
+.hogwarts-stats dl { margin: 0; }
+.hogwarts-stats dl div, .house-rankings li div { display: flex; justify-content: space-between; gap: 8px; }
+.hogwarts-stats dl div { border-bottom: 1px dashed var(--line); padding: 5px 0; }
+.hogwarts-stats dd { margin: 0; font-weight: 700; text-align: right; overflow-wrap: anywhere; }
+.house-rankings { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.house-rankings progress {
+  display: block;
+  appearance: none;
+  width: 100%;
+  height: 7px;
+  margin-top: 4px;
   border: 0;
   border-radius: 10px;
-  color: white;
-  cursor: pointer;
-  font-weight: bold;
+  background: var(--track);
+  color: var(--house-edge, var(--house));
+}
+.house-rankings progress::-webkit-progress-bar { background: var(--track); border-radius: 10px; }
+.house-rankings progress::-webkit-progress-value { background: var(--house-edge, var(--house)); border-radius: 10px; }
+.house-rankings progress::-moz-progress-bar { background: var(--house-edge, var(--house)); border-radius: 10px; }
+
+@media (max-width: 980px) {
+  .hogwarts-layout { grid-template-columns: minmax(205px, 1fr) minmax(0, 2fr); align-items: start; }
+  .hogwarts-center { grid-column: 2; grid-row: 1 / 3; }
+  .hogwarts-stats { grid-column: 1; grid-row: 2; }
 }
 
-.tp8 [role="alert"] {
-  color: #be123c;
-  margin: 0;
+@media (max-width: 620px) {
+  .hogwarts-layout { display: flex; flex-direction: column; }
+  .hogwarts-layout > * { width: 100%; }
 }
 
-.expense-table {
-  min-height: 330px;
-  overflow-x: auto;
-}
-
-.expense-table table {
-  border-collapse: collapse;
-  width: 100%;
-}
-
-.expense-table th, .expense-table td {
-  overflow-wrap: anywhere;
-  padding: 12px;
-  text-align: left;
-}
-
-.expense-table th {
-  background: #eef2ff;
-  border: 1px solid white;
-}
-
-.expense-table button {
-  background: #bf173d;
-}
-
-@media (max-width: 660px) {
-  .summary, .tp8-content {
-    grid-template-columns: 1fr;
-  }
+@media (max-width: 430px) {
+  .student-grid { grid-template-columns: minmax(0, 1fr); }
 }
